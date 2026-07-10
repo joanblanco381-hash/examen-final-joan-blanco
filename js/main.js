@@ -219,3 +219,59 @@ checkoutForm.addEventListener('submit', (e) => {
 });
 
 renderApp();
+document.addEventListener('DOMContentLoaded', function() {
+    const modal = document.getElementById('modal-sugerencia');
+    const btnAbrir = document.getElementById('btn-abrir-sugerencia');
+    const btnCerrar = document.getElementById('btn-cerrar-modal');
+    const form = document.getElementById('form-sugerencia');
+
+    if (btnAbrir && modal) {
+        btnAbrir.addEventListener('click', function() {
+            modal.style.display = 'block';
+        });
+    }
+
+    if (btnCerrar && modal) {
+        btnCerrar.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+    }
+
+    if (modal) {
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    }
+
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nombre = document.getElementById('sug-nombre').value;
+            const email = document.getElementById('sug-email').value;
+            const sugerencia = document.getElementById('sug-texto').value;
+
+            const nuevaSugerencia = {
+                nombre: nombre,
+                email: email,
+                sugerencia: sugerencia
+            };
+
+            const datos = localStorage.getItem('sugerencias');
+            let listaSugerencias = [];
+            
+            if (datos !== null) {
+                listaSugerencias = JSON.parse(datos);
+            }
+
+            listaSugerencias.push(nuevaSugerencia);
+            localStorage.setItem('sugerencias', JSON.stringify(listaSugerencias));
+
+            form.reset();
+            modal.style.display = 'none';
+            alert('¡Sugerencia enviada con éxito!');
+        });
+    }
+});

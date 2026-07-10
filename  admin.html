@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Conciertos Conectados</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">🎵 Panel de Administración</div>
+        <nav>
+            <a href="index.html" class="btn btn-secondary">Volver al Inicio</a>
+            <a href="sugerencias.html" class="btn" style="background-color: #007bff; color: white;">📋 Ver Sugerencias</a>
+        </nav>
+    </header>
+
+    <main id="app-container" style="padding: 20px;">
+        <section class="admin-dashboard">
+            <h2>Bienvenido al Panel de Control</h2>
+            <p>Desde aquí puedes gestionar los eventos, revisar las ventas y controlar la plataforma.</p>
+            
+            <div style="margin-top: 30px; display: flex; gap: 15px;">
+                <a href="sugerencias.html" style="text-decoration: none; color: black; background: #f4f4f4; padding: 20px; border-radius: 8px; border: 1px solid #ccc; width: 250px; display: block; text-align: center;">
+                    <span style="font-size: 30px;">📩</span>
+                    <h3 style="margin: 10px 0 5px 0;">Buzón de Clientes</h3>
+                    <p style="font-size: 13px; color: gray; margin: 0;">Ver todas las sugerencias enviadas.</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/data-seed.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

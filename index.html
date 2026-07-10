@@ -14,24 +14,21 @@
             <button id="btn-nav-client" class="btn active">Eventos</button>
             <button id="btn-nav-admin" class="btn btn-secondary">Admin</button>
             <button id="btn-open-cart" class="btn btn-cart">🛒 Carrito (<span id="cart-count">0</span>)</button>
+            <button id="btn-abrir-sugerencia" class="btn btn-secondary">✍️ Sugerencias</button>
         </nav>
     </header>
 
-   
     <section class="hero-section">
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <span class="featured-tag">★ EVENTO DESTACADO</span>
             <h1>SUPER CONCIERTO FERIA DE CÚCUTA 2026</h1>
             <p>El gran concierto de pago reunirá a Grupo Firme (con su gira La Última Peda) y a Silvestre Dangond (con El Baile de Todos)</p>
-           
         </div>
     </section>
 
-
     <main id="app-container"></main>
 
-  
     <div id="cart-modal" class="modal">
         <div class="modal-content">
             <span class="close-modal" id="close-cart">&times;</span>
@@ -51,8 +48,22 @@
             <button id="btn-go-to-checkout" class="btn">Proceder al Pago</button>
         </div>
     </div>
-|  <div id="cart-modal" class="modal">
+
+    <div id="modal-sugerencia" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="btn-cerrar-modal">&times;</span>
+            <h2>Buzón de Sugerencias</h2>
+            <p style="color: gray; font-size: 14px;">Déjanos tus comentarios sobre tu experiencia en la plataforma.</p>
+            
+            <form id="form-sugerencia">
+                <input type="text" id="sug-nombre" placeholder="Nombre Completo" required style="width: 100%; margin: 10px 0; padding: 10px; border-radius: 5px; border: 1px solid #ccc;">
+                <input type="email" id="sug-email" placeholder="Correo Electrónico" required style="width: 100%; margin: 10px 0; padding: 10px; border-radius: 5px; border: 1px solid #ccc;">
+                <textarea id="sug-texto" placeholder="Escribe aquí tu sugerencia..." required style="width: 100%; margin: 10px 0; padding: 10px; border-radius: 5px; border: 1px solid #ccc; height: 100px; resize: none;"></textarea>
+                
+                <button type="submit" class="btn btn-success" style="width: 100%; margin-top: 10px;">Enviar Sugerencia</button>
+            </form>
         </div>
+    </div>
 
     <script src="js/data-seed.js"></script>
     <script src="js/storage.js"></script>
@@ -60,8 +71,4 @@
     <script src="js/admin.js"></script>
     <script src="js/main.js"></script>
 </body>
-</html>
-    
-</body>
-
 </html>

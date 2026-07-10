@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugerencias Recibidas</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body style="padding: 20px; background-color: #f4f4f4;">
+
+    <div style="max-width: 1000px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+        <h3 style="margin-bottom: 15px; color: #333; font-size: 1.5rem;">Buzón de Sugerencias (Vista Externa)</h3>
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="background-color: #f8f9fa; border-bottom: 2px solid #dee2e6;">
+                        <th style="padding: 12px; color: #333; font-weight: bold;">Nombre</th>
+                        <th style="padding: 12px; color: #333; font-weight: bold;">Email</th>
+                        <th style="padding: 12px; color: #333; font-weight: bold;">Sugerencia</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-sugerencias"></tbody>
+            </table>
+        </div>
+        <div style="margin-top: 20px;">
+            <a href="index.html" class="btn btn-secondary" style="text-decoration: none; padding: 10px 15px; display: inline-block; background: #6c757d; color: white; border-radius: 4px;">Volver al Inicio</a>
+        </div>
+    </div>
+
+    <script src="js/sugerencias.js"></script>
+</body>
+</html>

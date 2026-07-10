@@ -36,6 +36,7 @@ const renderAdminDashboard = () => {
                     <button class="btn ${adminSubView==='categories'?'':'btn-secondary'}" id="sub-cat">Categorías</button>
                     <button class="btn ${adminSubView==='events'?'':'btn-secondary'}" id="sub-ev">Eventos</button>
                     <button class="btn ${adminSubView==='sales'?'':'btn-secondary'}" id="sub-sales">Ventas</button>
+                    <button id="btn-admin-sugerencias" class="btn-nav">Sugerencias</button>
                 </div>
                 <div class="admin-content" id="admin-sub-content"></div>
             </div>
@@ -137,3 +138,47 @@ const renderAdminDashboard = () => {
         }));
     }
 };
+document.addEventListener('click', function(e) {
+    const botones = document.querySelectorAll('button');
+    let btnVentas = Array.from(botones).find(b => b.innerText.trim() === 'Ventas');
+
+    if (btnVentas && !document.getElementById('btn-admin-sugerencias')) {
+        const btnSug = document.createElement('button');
+        btnSug.id = 'btn-admin-sugerencias';
+        btnSug.className = btnVentas.className;
+        btnSug.innerText = 'Sugerencias';
+        btnVentas.parentNode.appendChild(btnSug);
+    }
+
+    if (e.target && e.target.id === 'btn-admin-sugerencias') {
+        e.target.parentNode.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+
+        const sugerencias = JSON.parse(localStorage.getItem('sugerencias')) || [];
+        const filas = sugerencias.length === 0 
+            ? '<tr><td colspan="3" style="text-align:center; padding:20px;">No hay sugerencias.</td></tr>'
+            : sugerencias.map(s => `
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 12px;">${s.nombre}</td>
+                    <td style="padding: 12px;">${s.email}</td>
+                    <td style="padding: 12px;">${s.sugerencia}</td>
+                </tr>`).join('');
+
+        const contenedor = document.querySelector('.modulo-categories, .modulo-events, .modulo-sales') || e.target.parentNode.nextElementSibling;
+        if (contenedor) {
+            contenedor.className = 'modulo-sugerencias';
+            contenedor.innerHTML = `
+                <h3 style="margin-bottom: 15px;">Módulo de Sugerencias</h3>
+                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="background: #f8f9fa; border-bottom: 2px solid #dee2e6;">
+                            <th style="padding: 12px;">Nombre</th>
+                            <th style="padding: 12px;">Email</th>
+                            <th style="padding: 12px;">Sugerencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>${filas}</tbody>
+                </table>`;
+        }
+    }
+});
